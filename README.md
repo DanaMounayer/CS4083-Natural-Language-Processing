@@ -18,7 +18,7 @@ The labs go from basic text processing in pandas and NLTK to word embeddings, te
 .
 ├── labs/          # Weekly lab notebooks, one folder per lab
 ├── assessments/   # Graded assignment and quiz
-└── project/       # Course project
+└── project/       # Course project: BADIRA Voice
 ```
 
 ## Labs
@@ -41,9 +41,23 @@ The labs go from basic text processing in pandas and NLTK to word embeddings, te
 | [Assignment 1: Exploring Word Vectors](assessments/Assignment1-NLP.ipynb) | Co-occurrence matrices, SVD, prediction-based word vectors, analogies and bias |
 | [Quiz 1](assessments/Quiz1-NLP.ipynb) | Text pre-processing, Bag of Words and TF-IDF, vector semantics |
 
-## Project
+## Project: BADIRA Voice
 
-The course project is in the [`project/`](project/) folder.
+**Extracting preeclampsia risk factors from clinical speech and notes.** Team project with Jwdee Alamam.
+
+BADIRA Voice is the NLP layer of [BADIRA](https://github.com/DanaMounayer/badira-senior-project), a mobile-first companion for early awareness of preeclampsia risk. It turns what a clinician or a pregnant woman says into four structured outputs: a **Woman Profile** of risk factors, a **Missing Information** list, a **Timeline** and a **Clinical Summary**. It handles negation, uncertainty, family history, timing and spoken numbers ("one hundred forty two over ninety four" becomes 142/94).
+
+- **Phase 1:** literature review of 15 peer-reviewed studies (2019 to 2025) on clinical speech recognition, information extraction, negation detection, temporal reasoning, clinical summarization, Arabic clinical NLP and data completeness.
+- **Phase 2:** a rule-based extraction pipeline evaluated on the public MTSamples medical transcription dataset (2,357 notes across 40 specialties).
+- **Prototype:** a browser-only web app with speech input, Doctor and Patient modes, and no server. Live at [badiravoice.netlify.app](https://badiravoice.netlify.app).
+
+| File | Description |
+|------|-------------|
+| [BADIRA Voice Paper](project/BADIRA%20Voice%20Paper.docx) | Full project paper (Phases 1 and 2) |
+| [Literature Review](project/LR-NLP-Badira.pdf) | Phase 1 literature review |
+| [Prototype Report](project/BADIRA%20Voice%20Prototype.pdf) | Prototype overview, usage guide and screenshots |
+| [Demo Video](project/BADIRA%20Voice%20Video.mp4) | Walkthrough of the prototype |
+| [MTSamples dataset](project/mtsamples.csv.zip) | Medical transcription samples used in Phase 2 |
 
 ## Running the notebooks
 
