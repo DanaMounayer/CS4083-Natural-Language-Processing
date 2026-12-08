@@ -2,7 +2,7 @@
 
 Coursework for **CS4083 Natural Language Processing** at **Effat University**, College of Engineering, Department of Computer Science (Fall 2026, instructor Dr. Passent Elkafrawy).
 
-The labs go from basic text processing in pandas and NLTK to word embeddings, text classification (English and Arabic), and knowledge graphs. Every lab is a Jupyter notebook that runs on Google Colab or a local Jupyter setup.
+The course covers text processing, word embeddings, text classification (English and Arabic) and knowledge graphs through eight labs, a graded assignment and quiz, and a team project, BADIRA Voice, which extracts preeclampsia risk factors from clinical speech and notes. The notebooks run on Google Colab or a local Jupyter setup.
 
 **Author:** Dana Al Mounayer
 
@@ -47,14 +47,20 @@ The labs go from basic text processing in pandas and NLTK to word embeddings, te
 
 BADIRA Voice is the NLP layer of [BADIRA](https://github.com/DanaMounayer/badira-senior-project), a mobile-first companion for early awareness of preeclampsia risk. It turns what a clinician or a pregnant woman says into four structured outputs: a **Woman Profile** of risk factors, a **Missing Information** list, a **Timeline** and a **Clinical Summary**. It handles negation, uncertainty, family history, timing and spoken numbers ("one hundred forty two over ninety four" becomes 142/94).
 
-- **Phase 1:** literature review of 15 peer-reviewed studies (2019 to 2025) on clinical speech recognition, information extraction, negation detection, temporal reasoning, clinical summarization, Arabic clinical NLP and data completeness.
-- **Phase 2:** a rule-based extraction pipeline evaluated on the public MTSamples medical transcription dataset (2,357 notes across 40 specialties).
+- **Phase 1, literature review:** 15 peer-reviewed studies (2019 to 2025) on clinical speech recognition, information extraction, negation detection, temporal reasoning, clinical summarization, Arabic clinical NLP and data completeness.
+- **Phase 2, implementation:** built and evaluated on the public MTSamples medical transcription dataset (2,357 notes across 40 specialties).
+  - **Strategy A:** a rule-based pipeline with word lists, NegEx/ConText-style negation, uncertainty, family-history, time and number rules.
+  - **Strategy B:** logistic-regression classifiers for status (present, absent, uncertain) and person (patient or relative), trained on weak labels from Strategy A. Bag-of-words, TF-IDF, Word2Vec, GloVe and LDA topic features are compared with 5-fold cross-validation.
+  - **Evaluation:** ablations of the negation and family rules, Missing Information and Clinical Summary checks, and validation against human labels with error analysis.
 - **Prototype:** a browser-only web app with speech input, Doctor and Patient modes, and no server. Live at [badiravoice.netlify.app](https://badiravoice.netlify.app).
 
 | File | Description |
 |------|-------------|
-| [BADIRA Voice Paper](project/BADIRA%20Voice%20Paper.docx) | Full project paper (Phases 1 and 2) |
+| [BADIRA Voice Paper](project/BADIRA%20Voice%20Paper.pdf) | Full project paper (Phases 1 and 2) |
 | [Literature Review](project/LR-NLP-Badira.pdf) | Phase 1 literature review |
+| [Phase 2, Part 1: Data Preparation](project/Project%20Phase2%20pt1%20%28data%20preparation%29.ipynb) | Cleaning MTSamples, finding pregnancy notes, sectioning, abbreviation and number handling, annotation guideline, train/test split |
+| [Phase 2, Part 2: Strategies and Experiments](project/Project%20Phase2%20pt2%20%28strategies,experiments%29.ipynb) | Strategy A rules, Strategy B classifiers, feature comparison, ablation, Missing Information and Clinical Summary |
+| [Phase 2, Part 3: Evaluation](project/Project%20Phase2%20pt3%20%28evaluation%29.ipynb) | Validation against human labels, number accuracy, error analysis |
 | [Prototype Report](project/BADIRA%20Voice%20Prototype.pdf) | Prototype overview, usage guide and screenshots |
 | [Demo Video](project/BADIRA%20Voice%20Video.mp4) | Walkthrough of the prototype |
 | [MTSamples dataset](project/mtsamples.csv.zip) | Medical transcription samples used in Phase 2 |
@@ -63,4 +69,4 @@ BADIRA Voice is the NLP layer of [BADIRA](https://github.com/DanaMounayer/badira
 
 1. Open a notebook in [Google Colab](https://colab.research.google.com/) (File › Open notebook › GitHub) or clone the repo and run `jupyter lab`.
 2. Run the setup cell at the top of each notebook. It installs the packages that lab needs.
-3. Datasets are downloaded by the notebooks themselves (IMDB, GloVe, text8, ArSarcasm and others). The Lab 1 notebook and Quiz 1 expect their CSV files to be uploaded next to the notebook.
+3. Datasets are downloaded by the notebooks themselves (IMDB, GloVe, text8, ArSarcasm and others). The Lab 1 notebook and Quiz 1 expect their CSV files to be uploaded next to the notebook, and the first project notebook asks for `mtsamples.csv` (unzip the copy in `project/`, or let it download a public copy).
